@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Mercado Interactivo: SaaS de Gestión para Gimnasios</title>
+  
+  <!-- Typography and styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset and Base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: #0A0A0A;
+      color: #F0F0F0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grid background */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+
+    /* Header styling */
+    header {
+      border-b: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.5rem 0;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    }
+
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-square {
+      width: 2rem;
+      height: 2rem;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-inner {
+      width: 1rem;
+      height: 1rem;
+      background-color: #0A0A0A;
+    }
+
+    .app-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .subtitle {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 0.25rem;
+    }
+
+    .print-btn {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      border: none;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* Cards structure */
+    .card {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    /* SVG circles visualizer */
+    .visualizer-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+
+    svg circle {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    svg circle:hover {
+      stroke-width: 4px;
+      filter: drop-shadow(0 0 8px currentColor);
+    }
+
+    svg circle.active {
+      stroke-width: 5px;
+      stroke-opacity: 1;
+    }
+
+    .segment-tabs {
+      display: flex;
+      gap: 0.25rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 0.25rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active[data-seg="tam"] { background-color: rgba(255, 255, 255, 0.15); color: #FFFFFF; }
+    .tab-btn.active[data-seg="sam"] { background-color: rgba(129, 140, 248, 0.2); color: #818CF8; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .tab-btn.active[data-seg="som"] { background-color: rgba(52, 211, 153, 0.2); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    /* Segment Detail Card */
+    .detail-header {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    @media (min-width: 480px) {
+      .detail-header {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .detail-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .detail-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      margin-top: 0.25rem;
+    }
+
+    .detail-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: #FFFFFF;
+      margin-top: 0.25rem;
+    }
+
+    .detail-value span {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 400;
+    }
+
+    .detail-section-title {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-desc {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .detail-formula {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.03);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .sources-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .sources-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .source-badge {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+    }
+
+    .source-badge::before {
+      content: '✔';
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* Actions Section */
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .checklist-card {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .checklist-title-teal {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #34D399;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checklist-title-indigo {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #818CF8;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checklist-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .flex { display: flex; }
+    .items-start { align-items: flex-start; }
+    .gap-3 { gap: 0.75rem; }
+
+    /* Interactive Simulator */
+    .simulator-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      background-color: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .simulator-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 0.5rem;
+    }
+
+    .control-group input[type="range"] {
+      width: 100%;
+      height: 6px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+      margin-top: 0.5rem;
+    }
+
+    .control-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .control-val-flex {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .control-highlight {
+      font-weight: 600;
+      color: #34D399;
+    }
+
+    /* Table styling */
+    .table-container {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    th {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.4);
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .mono-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+    }
+
+    .year-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .badge {
+      background-color: rgba(52, 211, 153, 0.1);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      max-width: 120px;
+      background-color: rgba(255, 255, 255, 0.05);
+      height: 4px;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .progress-fill {
+      background-color: #34D399;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .conclusion-box {
+      background-color: rgba(52, 211, 153, 0.05);
+      border: 1px solid rgba(52, 211, 153, 0.1);
+      padding: 1.25rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #A7F3D0;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .conclusion-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Risks section */
+    .risks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .risks-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .risk-card {
+      padding: 1.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .risk-card.red {
+      background-color: rgba(248, 113, 113, 0.03);
+      border: 1px solid rgba(248, 113, 113, 0.15);
+    }
+
+    .risk-card.violet {
+      background-color: rgba(139, 92, 246, 0.03);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+    }
+
+    .risk-title-red {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #F87171;
+      margin-bottom: 0.5rem;
+    }
+
+    .risk-title-violet {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #A78BFA;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2.5rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      line-height: 2;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding-bottom: 0;
+      }
+      .bg-grid, .print-btn, .simulator-controls, .tab-btn {
+        display: none !important;
+      }
+      .card, .checklist-card, .visualizer-container, .risk-card, .conclusion-box, .source-badge {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .detail-title, .detail-value, .app-title, .section-title, th {
+        color: #000000 !important;
+      }
+      .detail-desc, .detail-formula, td, .mono-cell, .risk-card p, .checklist-items span {
+        color: #1E293B !important;
+      }
+      svg circle {
+        stroke: #475569 !important;
+      }
+      svg circle[data-svgseg="sam"] { stroke: #6366F1 !important; }
+      svg circle[data-svgseg="som"] { stroke: #10B981 !important; }
+      .badge {
+        background: #ECFDF5 !important;
+        color: #047857 !important;
+        border: 1px solid #A7F3D0 !important;
+      }
+      .conclusion-box {
+        color: #065F46 !important;
+        background: #F0FDF4 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <div>
+          <div class="logo-area">
+            <div class="logo-square">
+              <div class="logo-inner"></div>
+            </div>
+            <h1 class="app-title">MarketOpportunity</h1>
+          </div>
+          <p class="subtitle">Reporte de Dimensionamiento y Proyección del Mercado • SaaS de Gestión para Gimnasios</p>
+        </div>
+        <div>
+          <button class="print-btn" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Section: TAM/SAM/SOM interactive card -->
+    <div class="grid-2">
+      <!-- Circle visualization -->
+      <div class="visualizer-container">
+        <div class="segment-tabs">
+          <button class="tab-btn" data-seg="tam" onclick="selectSegment('tam')">TAM</button>
+          <button class="tab-btn" data-seg="sam" onclick="selectSegment('sam')">SAM</button>
+          <button class="tab-btn active" data-seg="som" onclick="selectSegment('som')">SOM</button>
+        </div>
+        
+        <svg width="280" height="280" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer circles shadows/glows definition if desired -->
+          <circle cx="200" cy="200" r="160" data-svgseg="tam" stroke="rgba(255, 255, 255, 0.15)" stroke-width="3" fill="rgba(255, 255, 255, 0.01)" stroke-dasharray="3 3" onclick="selectSegment('tam')" />
+          <circle cx="200" cy="200" r="110" data-svgseg="sam" stroke="rgba(129, 140, 248, 0.4)" stroke-width="3" fill="rgba(129, 140, 248, 0.02)" onclick="selectSegment('sam')" />
+          <circle cx="200" cy="200" r="60" data-svgseg="som" stroke="rgba(52, 211, 153, 0.8)" stroke-width="4" fill="rgba(52, 211, 153, 0.05)" class="active" onclick="selectSegment('som')" />
+          
+          <text x="200" y="70" fill="rgba(255, 255, 255, 0.3)" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="1">TAM</text>
+          <text x="200" y="115" fill="rgba(129, 140, 248, 0.6)" font-size="12" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="1">SAM</text>
+          <text x="200" y="205" fill="#34D399" font-size="13" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="1" font-weight="700">SOM</text>
+        </svg>
+      </div>
+
+      <!-- Detail Card dynamic -->
+      <div class="card">
+        <div class="detail-header">
+          <div>
+            <span class="detail-label" id="detail-seg-label">Segmento Seleccionado</span>
+            <h2 class="detail-title" id="detail-title">Cargando...</h2>
+          </div>
+          <div style="text-align: right;">
+            <span class="detail-label">Valor Estimado Anual</span>
+            <p class="detail-value" id="detail-value">$0 <span>USD</span></p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4 class="detail-section-title">Definición</h4>
+          <p class="detail-desc" id="detail-definition">Cargando...</p>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <h4 class="detail-section-title">Cálculo y Razonamiento Cuantitativo</h4>
+          <p class="detail-formula" id="detail-explanation">Cargando...</p>
+        </div>
+
+        <div>
+          <h4 class="detail-section-title">Metodologías de Validación (Fuentes)</h4>
+          <div class="sources-grid" id="detail-sources">
+            <!-- Dynamic list of sources -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risks Diagnosis Section -->
+    <h2 class="section-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" style="vertical-align: middle;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      Diagnóstico de Viabilidad y Riesgos de Mercado
+    </h2>
+    <div class="risks-grid">
+      <div class="risk-card red">
+        <h4 class="risk-title-red">Riesgo: La Trampa del 1%</h4>
+        <p>Si pretendes 'capturar el 1% del TAM de gimnasios en LATAM' ($1.25M USD), fracasarás por falta de enfoque. Un gimnasio en Argentina requiere adaptaciones fiscales diferentes a uno en México, y no tienes la capacidad de marketing para llegar a 1,000 gimnasios dispersos geográficamente. Al enfocarte en el SOM (350 gimnasios locales), puedes darles soporte de alta calidad y validar el producto de manera rentable antes de escalar.</p>
+      </div>
+      <div class="risk-card violet">
+        <h4 class="risk-title-violet">Riesgo: Miopía del Mercado</h4>
+        <p>No definas tu mercado de forma estrecha como 'Software para registrar huellas dactilares en la entrada del gimnasio' (eso ignora la competencia de sistemas más amplios y limita tu crecimiento). Tampoco lo definas tan amplio como 'Soluciones de salud para humanos', donde pierdes tu diferenciación. El punto óptimo es 'Software de retención y administración para centros deportivos independientes'.</p>
+      </div>
+    </div>
+
+    <!-- Action Plan Checklist -->
+    <h2 class="section-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" style="vertical-align: middle;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      Plan de Acción: Roles en la Validación de Hipótesis
+    </h2>
+    <div class="actions-grid">
+      <div class="checklist-card">
+        <h4 class="checklist-title-teal">
+          🔍 Investigador: Validación Bottom-Up
+        </h4>
+        <ul class="checklist-items">
+          
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-teal-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-teal-400" />
+        <span>Realizar 20 entrevistas cualitativas con dueños de gimnasios locales sobre sus puntos de dolor en administración.</span>
+      </li>
+    
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-teal-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-teal-400" />
+        <span>Monitorear la tasa de abandono de socios en 5 centros deportivos durante un mes.</span>
+      </li>
+    
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-teal-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-teal-400" />
+        <span>Validar si la disposición a pagar $99 USD/mes es compatible con su presupuesto de operación actual.</span>
+      </li>
+    
+        </ul>
+      </div>
+
+      <div class="checklist-card">
+        <h4 class="checklist-title-indigo">
+          🚀 Líder de Estrategia: Ejecución y Escala
+        </h4>
+        <ul class="checklist-items">
+          
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-indigo-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-indigo-400" />
+        <span>Diseñar un plan de prospección directa (Outbound) dirigido a los 50 gimnasios más cercanos.</span>
+      </li>
+    
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-indigo-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-indigo-400" />
+        <span>Desarrollar una demo interactiva enfocada exclusivamente en resolver las reservas de clases grupales.</span>
+      </li>
+    
+      <li class="flex items-start gap-3 text-sm text-[#CCCCCC]">
+        <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/10 bg-white/5 text-indigo-500 focus:ring-0 focus:ring-offset-0 cursor-pointer accent-indigo-400" />
+        <span>Configurar el proceso de onboarding en menos de 2 horas para garantizar el éxito inicial del cliente.</span>
+      </li>
+    
+        </ul>
+      </div>
+    </div>
+
+    <!-- Live simulator game -->
+    <h2 class="section-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" style="vertical-align: middle;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      Simulador Interactivo de Crecimiento: "Company Game"
+    </h2>
+    <div class="card">
+      <div class="simulator-controls">
+        <div class="control-group">
+          <div class="control-val-flex">
+            <span>Tasa de Crecimiento Compuesto (Anual)</span>
+            <span class="control-highlight" id="lbl-growth">35%</span>
+          </div>
+          <input type="range" id="slider-growth" min="10" max="120" step="5" value="35" oninput="updateSimSliders()" />
+        </div>
+        <div class="control-group">
+          <div class="control-val-flex">
+            <span>Margen de Utilidad Neto</span>
+            <span class="control-highlight" id="lbl-margin" style="color: #818CF8;">25%</span>
+          </div>
+          <input type="range" id="slider-margin" min="5" max="75" step="5" value="25" oninput="updateSimSliders()" />
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Año de Operación</th>
+              <th>Ingresos Anuales (USD)</th>
+              <th>Penetración de SAM</th>
+              <th>Clientes Estimados</th>
+              <th>Ganancia Neta Acumulada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-1">
+              <td class="year-cell">Año 1</td>
+              <td class="mono-cell" id="year-rev-1">$0</td>
+              <td><span class="badge" id="year-penetration-1">0%</span><div class="progress-track"><div class="progress-fill" id="year-bar-1"></div></div></td>
+              <td class="mono-cell" id="year-customers-1">0</td>
+              <td class="mono-cell" id="year-profit-1" style="color: #34D399;">$0</td>
+            </tr>
+            <tr id="row-2">
+              <td class="year-cell">Año 2</td>
+              <td class="mono-cell" id="year-rev-2">$0</td>
+              <td><span class="badge" id="year-penetration-2">0%</span><div class="progress-track"><div class="progress-fill" id="year-bar-2"></div></div></td>
+              <td class="mono-cell" id="year-customers-2">0</td>
+              <td class="mono-cell" id="year-profit-2" style="color: #34D399;">$0</td>
+            </tr>
+            <tr id="row-3">
+              <td class="year-cell">Año 3</td>
+              <td class="mono-cell" id="year-rev-3">$0</td>
+              <td><span class="badge" id="year-penetration-3">0%</span><div class="progress-track"><div class="progress-fill" id="year-bar-3"></div></div></td>
+              <td class="mono-cell" id="year-customers-3">0</td>
+              <td class="mono-cell" id="year-profit-3" style="color: #34D399;">$0</td>
+            </tr>
+            <tr id="row-4">
+              <td class="year-cell">Año 4</td>
+              <td class="mono-cell" id="year-rev-4">$0</td>
+              <td><span class="badge" id="year-penetration-4">0%</span><div class="progress-track"><div class="progress-fill" id="year-bar-4"></div></div></td>
+              <td class="mono-cell" id="year-customers-4">0</td>
+              <td class="mono-cell" id="year-profit-4" style="color: #34D399;">$0</td>
+            </tr>
+            <tr id="row-5">
+              <td class="year-cell">Año 5</td>
+              <td class="mono-cell" id="year-rev-5">$0</td>
+              <td><span class="badge" id="year-penetration-5">0%</span><div class="progress-track"><div class="progress-fill" id="year-bar-5"></div></div></td>
+              <td class="mono-cell" id="year-customers-5">0</td>
+              <td class="mono-cell" id="year-profit-5" style="color: #34D399;">$0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="conclusion-box">
+        <span class="conclusion-icon">🏆</span>
+        <span id="conclusion-text">Calculando escala proyectada...</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Generado por MarketOpportunity • Herramienta de Modelado y Descubrimiento para Emprendedores</p>
+    </footer>
+  </div>
+
+  <!-- Interactive script -->
+  <script>
+    // Embedded Data
+    const segmentData = {"tam":{"name":"TAM (Total Addressable Market)","value":125000000,"definition":"Demanda total universal sin barreras geográficas o competitivas. El límite superior absoluto.","explanation":"105,000 centros deportivos y gimnasios en toda Latinoamérica, multiplicados por nuestra suscripción anual de $1,188 USD.","sources":["Censos de Cámaras de Comercio de LATAM 2025","Reporte Fitness de IHRSA Global"]},"sam":{"name":"SAM (Serviceable Addressable Market)","value":14256000,"definition":"Segmento que tu modelo de negocio, tecnología y ubicación geográfica pueden servir hoy.","explanation":"12,000 gimnasios medianos e independientes ubicados en México que cuentan con conexión a internet y operan bajo suscripción.","sources":["INEGI Directorio de Unidades Económicas (DENUE) 2025","Estudio de Madurez Digital de Pymes en México"]},"som":{"name":"SOM (Serviceable Obtainable Market)","value":415800,"definition":"Mercado realista a capturar a corto plazo; el grupo específico donde la startup se concentra inicialmente.","explanation":"350 gimnasios ubicados en Ciudad de México y Monterrey que nuestro equipo de ventas directo de 3 personas puede capturar en el primer año.","sources":["Análisis de Capacidad de Ventas (Bottom-Up)","Campaña piloto local en CDMX"]}};
+    
+    // TAB SELECTOR LOGIC
+    function selectSegment(seg) {
+      // 1. Update Tab buttons classes
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('data-seg') === seg) {
+          btn.classList.add('active');
+        }
+      });
+
+      // 2. Update SVG stroke highlight
+      document.querySelectorAll('svg circle').forEach(circle => {
+        circle.classList.remove('active');
+        if (circle.getAttribute('data-svgseg') === seg) {
+          circle.classList.add('active');
+        }
+      });
+
+      // 3. Update details panel text
+      const data = segmentData[seg];
+      document.getElementById('detail-seg-label').innerText = 'Segmento ' + seg.toUpperCase() + ' Seleccionado';
+      document.getElementById('detail-title').innerText = data.name;
+      document.getElementById('detail-value').innerHTML = data.value.toLocaleString() + ' <span>USD</span>';
+      document.getElementById('detail-definition').innerText = data.definition;
+      document.getElementById('detail-explanation').innerText = data.explanation || 'No hay explicación adicional cargada.';
+      
+      // Update sources badges
+      const sourcesDiv = document.getElementById('detail-sources');
+      sourcesDiv.innerHTML = '';
+      if (data.sources && data.sources.length > 0) {
+        data.sources.forEach(src => {
+          const badge = document.createElement('div');
+          badge.className = 'source-badge';
+          badge.innerText = src;
+          sourcesDiv.appendChild(badge);
+        });
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'source-badge';
+        placeholder.innerText = 'Investigación propia del mercado';
+        sourcesDiv.appendChild(placeholder);
+      }
+    }
+
+    // SIMULATOR COMPONENT MATH
+    const SOM_VALUE = 415800;
+    const SAM_VALUE = 14256000;
+
+    function updateSimSliders() {
+      const growth = parseInt(document.getElementById('slider-growth').value);
+      const margin = parseInt(document.getElementById('slider-margin').value);
+
+      document.getElementById('lbl-growth').innerText = growth + '%';
+      document.getElementById('lbl-margin').innerText = margin + '%';
+
+      recalculateProjections(growth, margin);
+    }
+
+    function recalculateProjections(growthRate, profitMargin) {
+      let currentRevenue = SOM_VALUE;
+      let accumulatedProfit = 0;
+      const averageCustomerValueAnual = Math.round(SOM_VALUE / 100) || 1200;
+
+      for (let year = 1; year <= 5; year++) {
+        if (year > 1) {
+          currentRevenue = currentRevenue * (1 + growthRate / 100);
+        }
+
+        // Cap at SAM value
+        if (currentRevenue > SAM_VALUE) {
+          currentRevenue = SAM_VALUE;
+        }
+
+        const yearlyProfit = currentRevenue * (profitMargin / 100);
+        accumulatedProfit += yearlyProfit;
+
+        const penetration = (currentRevenue / SAM_VALUE) * 100;
+        const estimatedCustomers = Math.round(currentRevenue / averageCustomerValueAnual);
+
+        // Update cells
+        document.getElementById("year-rev-" + year).innerText = "$" + Math.round(currentRevenue).toLocaleString();
+        document.getElementById("year-penetration-" + year).innerText = penetration.toFixed(1) + "% de SAM";
+        document.getElementById("year-customers-" + year).innerText = estimatedCustomers.toLocaleString();
+        document.getElementById("year-profit-" + year).innerText = "$" + Math.round(accumulatedProfit).toLocaleString();
+        document.getElementById("year-bar-" + year).style.width = Math.min(100, penetration) + "%";
+      }
+
+      // Conclusion sentence
+      const finalRevenue = Math.round(currentRevenue);
+      const finalPenetration = ((finalRevenue / SAM_VALUE) * 100).toFixed(1);
+      document.getElementById("conclusion-text").innerHTML = "<strong>Análisis de Escala:</strong> Al término del <strong>Año 5</strong>, tu negocio habrá expandido su SOM inicial hasta alcanzar un volumen anualizado de <strong>$" + finalRevenue.toLocaleString() + " USD</strong>, lo que equivale a capturar el <strong>" + finalPenetration + "%</strong> de tu mercado servible del país (SAM).";
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      selectSegment('som');
+      updateSimSliders();
+    });
+  </script>
+</body>
+</html>
